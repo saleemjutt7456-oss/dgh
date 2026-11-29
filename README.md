@@ -26,7 +26,7 @@ column with the exact `.mp4` name if your sheet has none. The first run logs the
 ## Setup
 1. **Service account.** https://console.cloud.google.com > a project > enable **Google Sheets API** and
    **Google Drive API** > IAM & Admin > Service Accounts > create one > Keys > Add key > JSON. Copy its email.
-2. **Share with the service account email:** the Drive folder as **Viewer** and the Sheet as **Editor**.
+2. **Share with the service account email:** the Drive folder as **Editor** (so the posted video can be moved to the trash) and the Sheet as **Editor**.
 3. **GitHub secrets** (repo > Settings > Secrets and variables > Actions > New repository secret):
 
 | Secret | Value |
@@ -40,6 +40,7 @@ column with the exact `.mp4` name if your sheet has none. The first run logs the
    and posts nothing. Then run it with `0`.
 
 ## Notes
+- After a successful post the video is moved to the Drive trash (recoverable for 30 days). Set `DELETE_AFTER_POST=0` to keep it. Music files are never touched.
 - Background music: a random track from the Drive `Music` folder is mixed under every video (the sheet's `Source URL` is ignored). Put only licensed or royalty-free tracks there. `Recommended Trending Audio` is only logged: the APIs cannot add Facebook or Instagram library music.
 
 ## Files

@@ -10,6 +10,7 @@ Environment
   GOOGLE_SERVICE_ACCOUNT_JSON   service account key (the JSON text)                         required
   FB_PAGE_ID, FB_PAGE_TOKEN, IG_USER_ID, YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN   per platform
   YT_PRIVACY                    public (default) | unlisted | private
+  DELETE_AFTER_POST=0           keep the video in Drive after posting (default: moved to Drive trash)
   DRY_RUN=1                     show what would be posted, change nothing
   DRIVE_FOLDER_ID, SHEET_ID, SHEET_TAB, READY_STATUS   override the defaults below
 """
@@ -33,7 +34,7 @@ MUSIC_FOLDER_ID = os.environ.get("MUSIC_FOLDER_ID", "1DZQAd6SBkQNZGUobO2WQToHRRR
 SHEET_ID = os.environ.get("SHEET_ID", "11-WW2GI1S4K6wrr9raVN-ZEUmaWPL8RMAV7OXbwb0b4")
 SHEET_TAB = os.environ.get("SHEET_TAB", "Reels Queue")
 READY = os.environ.get("READY_STATUS", "Generated (Ready to Post)")
-SCOPES = ["https://www.googleapis.com/auth/spreadsheets", "https://www.googleapis.com/auth/drive.readonly"]
+SCOPES = ["https://www.googleapis.com/auth/spreadsheets", "https://www.googleapis.com/auth/drive"]
 PKT = timezone(timedelta(hours=5))
 
 
@@ -346,6 +347,12 @@ def main():
         put(sheets, number, c_status, READY)  # nothing was posted: the next run tries again
         return 1
     put(sheets, number, c_status, f"Posted ({stamp})")
+    if os.environ.get("DELETE_AFTER_POST", "1") != "0":
+        try:  # moved to the Drive trash (recoverable for 30 days), only after a successful post
+            drive.files().update(fileId=video["id"], body={"trashed": True}, supportsAllDrives=True).execute()
+            print(f"  video '{video['name']}' moved to the Drive trash")
+        except Exception as err:
+            print(f"  could not delete the video from Drive (give the service account Editor access to the folder): {err}")
     print(f"Status -> Posted ({stamp}) via {done}")
     return 0
 
