@@ -28,6 +28,7 @@ from googleapiclient.discovery import build
 from googleapiclient.http import MediaIoBaseDownload
 
 FOLDER_ID = os.environ.get("DRIVE_FOLDER_ID", "1e5Ra_Io3HRmrsYC_PYJRh8Vd3Xv_zDCP")
+MUSIC_FOLDER_ID = os.environ.get("MUSIC_FOLDER_ID", "1DZQAd6SBkQNZGUobO2WQToHRRRm1F2YQ")
 SHEET_ID = os.environ.get("SHEET_ID", "11-WW2GI1S4K6wrr9raVN-ZEUmaWPL8RMAV7OXbwb0b4")
 SHEET_TAB = os.environ.get("SHEET_TAB", "Reels Queue")
 READY = os.environ.get("READY_STATUS", "Generated (Ready to Post)")
@@ -188,6 +189,30 @@ def fetch_music(drive, url, dest):
         return False
 
 
+def list_music(drive):
+    try:
+        page = drive.files().list(
+            q=f"'{MUSIC_FOLDER_ID}' in parents and trashed = false and (mimeType contains 'audio/' or name contains '.mp3' "
+              f"or name contains '.m4a' or name contains '.wav' or name contains '.aac' or name contains '.ogg')",
+            fields="files(id, name)", pageSize=200, supportsAllDrives=True, includeItemsFromAllDrives=True).execute()
+        return page.get("files", [])
+    except Exception as err:
+        print(f"  music folder: cannot read it ({err})")
+        return []
+
+
+def pick_track(tracks, row_text, seed):
+    """A track whose name words appear in the row (title / audio idea), otherwise rotate through the folder."""
+    def words(t):
+        return {w for w in re.split(r"[^a-z0-9]+", t.lower()) if len(w) > 2}
+    rw = words(row_text)
+    best = max(tracks, key=lambda t: len(words(os.path.splitext(t["name"])[0]) & rw))
+    if words(os.path.splitext(best["name"])[0]) & rw:
+        return best
+    tracks = sorted(tracks, key=lambda t: t["name"])
+    return tracks[seed % len(tracks)]
+
+
 def _probe(path, entry, select):
     out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", select, "-show_entries", entry,
                           "-of", "csv=p=0", path], capture_output=True, text=True).stdout.strip()
@@ -219,7 +244,7 @@ def add_music(video_path, music_path):
 
 
 # ----------------------------------------------------------------------------- posting
-def post_direct(drive, video, text, caption, hashtags, music_url=""):
+def post_direct(drive, video, text, caption, hashtags, music_url="", row_text="", row_number=0):
     """Facebook Reel + Instagram Reel + YouTube Short through the official APIs. Returns {platform: id}."""
     import facebook
     import instagram
@@ -230,17 +255,29 @@ def post_direct(drive, video, text, caption, hashtags, music_url=""):
     os.close(fd)
     try:
         download(drive, video["id"], path)
-        if music_url and shutil.which("ffmpeg"):
+        if shutil.which("ffmpeg"):
             mfd, mpath = tempfile.mkstemp(suffix=".audio", dir="/tmp")
             os.close(mfd)
             try:
-                if fetch_music(drive, music_url, mpath):
+                got = False
+                if music_url:
+                    got = fetch_music(drive, music_url, mpath)
+                if not got:
+                    tracks = list_music(drive)
+                    if tracks:
+                        track = pick_track(tracks, row_text, row_number)
+                        print(f"  music: using '{track['name']}' from the Music folder")
+                        download(drive, track["id"], mpath)
+                        got = True
+                    else:
+                        print("  music: the Music folder has no audio files yet")
+                if got:
                     mixed = add_music(path, mpath)
                     if mixed:
                         os.replace(mixed, path)
-                        print("  background music added from Source URL")
+                        print("  background music added")
                 else:
-                    print("  no usable music from Source URL: posting the video as it is")
+                    print("  posting the video without added music")
             finally:
                 if os.path.exists(mpath):
                     os.remove(mpath)
@@ -314,7 +351,7 @@ def main():
     stamp = datetime.now(PKT).strftime("%Y-%m-%d %H:%M PKT")
     try:
         if True:
-            results = post_direct(drive, video, text, caption, hashtags, source)
+            results = post_direct(drive, video, text, caption, hashtags, source, " ".join(row), number)
             if not results:
                 raise RuntimeError("no platform accepted the video")
             done = ", ".join(results)
