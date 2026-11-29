@@ -1,82 +1,55 @@
-# dgh: automatic gaming news videos for YouTube
+# dgh
 
-Free and fully automatic. Twice a day GitHub Actions runs this pipeline:
+Posts the "Daily Vibes Reels Series" automatically: **Facebook Reels, Instagram Reels and YouTube Shorts**.
+Nothing is generated here. The videos are made elsewhere (Gemini), saved in Google Drive and listed in a Google Sheet.
 
-1. **Ideas:** `generate.py` reads fresh Google News headlines (no key) and picks the topic
-   covered least recently.
-2. **Script:** Gemini writes a hook-first script (one short sentence per scene, a cut about
-   every 4 seconds) using only facts from the headlines.
-3. **Visuals:** real stock footage per scene from Pixabay (free key) or Pexels, cropped to vertical.
-4. **Voice:** Gemini's free speech voice (the most natural free option), falling back to a
-   Microsoft neural voice, then Google TTS. One voice per video.
-5. **Retention:** big word-by-word captions, fades, honest curiosity titles, thumbnail.
-6. **Upload:** `upload.py` uploads, sets the thumbnail (phone-verified channels only) and
-   records it in `uploaded/`. Used headlines go in `data/used.json`.
+| Item | Value |
+| --- | --- |
+| Drive folder | `Daily Vibes Reels Series` (`1e5Ra_Io3HRmrsYC_PYJRh8Vd3Xv_zDCP`) |
+| Sheet | `11-WW2GI1S4K6wrr9raVN-ZEUmaWPL8RMAV7OXbwb0b4`, tab `Reels Queue` |
+| Schedule | **08:00** and **19:00** Pakistan time (`0 3 * * *` and `0 14 * * *` UTC; GitHub can start 10 to 40 minutes late) |
 
-Schedule: 06:00 and 14:00 UTC (11:00 and 19:00 Pakistan time) = 2 videos a day.
-Run it by hand from the **Actions** tab. Edit topics, voice and style in `config.json`.
-Your own clips dropped in `queue/` upload too. Offline test: `python generate.py --demo`.
+## What one run does
+1. Finds the first row of `Reels Queue` whose `Status` is `Generated (Ready to Post)`.
+2. Finds its `.mp4` in the Drive folder (see "Matching the video" below).
+3. Sends it out:
+   - **`MAKE_WEBHOOK_URL` secret set:** a JSON message goes to your Make.com webhook with `video_url`,
+     `drive_file_id`, `caption` (Viral Caption), `hashtags`, `full_text` (caption + hashtags),
+     `trending_audio`, `platforms` and `file_name`. Your Make scenario then posts to Facebook, Instagram and YouTube.
+   - **No webhook:** the script posts directly with the Graph and YouTube APIs, using the Meta and YouTube secrets below.
+4. Sets `Status` to `Posted (2026-11-29 08:05 PKT)`. While posting the cell says `Posting`, so a row can never
+   be posted twice. If sending fails, the Status goes back to `Generated (Ready to Post)` and the next run tries again.
 
-## Free API keys (no card)
+One row per run, so one Reel in the morning and one in the evening.
 
-Add each as a secret in **Settings > Secrets and variables > Actions**. Never paste keys
-into chat, code or issues.
+## Matching the video
+The script needs to know which Drive file belongs to a row. It uses, in this order: a `Drive File ID` / `Drive Video URL`
+column, a `File Name` (or `Video File Name`) column, or a file name that appears anywhere in the row. Add a `File Name`
+column with the exact `.mp4` name if your sheet has none. The first run logs the sheet's columns and the folder's files.
 
-- `GEMINI_API_KEY`: https://aistudio.google.com/apikey (script and natural voice)
-- `PIXABAY_API_KEY`: sign up at https://pixabay.com, then open https://pixabay.com/api/docs/
-  and copy your key from the page (real stock footage; without any footage key videos fall
-  back to plain gradient backgrounds)
-- `PEXELS_API_KEY`: optional alternative (Pexels has paused new keys for now)
+## Setup
+1. **Service account.** https://console.cloud.google.com > a project > enable **Google Sheets API** and
+   **Google Drive API** > IAM & Admin > Service Accounts > create one > Keys > Add key > JSON. Copy its email.
+2. **Share with the service account email:** the Drive folder as **Viewer** and the Sheet as **Editor**.
+3. **GitHub secrets** (repo > Settings > Secrets and variables > Actions > New repository secret):
 
-Check the first run's log in the Actions tab: it prints which script, voice and footage
-source were used.
+| Secret | Value |
+| --- | --- |
+| `GOOGLE_SERVICE_ACCOUNT_JSON` | the whole contents of the downloaded JSON file |
+| `MAKE_WEBHOOK_URL` | the URL of a Make.com "Custom webhook" (webhook mode) |
 
-## One-time setup (free, about 10 minutes)
+   Direct mode (no Make) needs these instead: `FB_PAGE_ID`, `FB_PAGE_TOKEN`, `IG_USER_ID` (Instagram Reels),
+   `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` (YouTube Shorts). A platform whose secrets are missing is skipped.
+4. **Test:** Actions > Daily Vibes Reels > Run workflow with `dry_run` = `1`: it shows the next row and its video
+   and posts nothing. Then run it with `0`.
 
-YouTube does not allow uploads without OAuth credentials, so there is one setup
-step. It costs nothing and needs no billing details.
-
-1. Go to https://console.cloud.google.com and create a project.
-2. **APIs & Services > Library**: enable **YouTube Data API v3**.
-3. **OAuth consent screen**: choose External, fill in the app name and your email,
-   add your own Google account as a test user, then **publish the app**. Leaving
-   it in Testing mode makes the token expire after 7 days.
-4. **Credentials > Create credentials > OAuth client ID > Desktop app**. Download
-   the JSON and save it as `client_secret.json` next to `get_token.py` (it is
-   git-ignored, never commit it).
-5. On your computer run:
-   ```bash
-   pip install google-auth-oauthlib
-   python get_token.py
-   ```
-   Sign in with the Google account that owns the channel.
-6. In the GitHub repo open **Settings > Secrets and variables > Actions** and add
-   the three values printed by the script: `YT_CLIENT_ID`, `YT_CLIENT_SECRET`,
-   `YT_REFRESH_TOKEN`.
-
-## Things to know
-
-- **Videos stay private (YouTube rule).** Uploads from an API project that has not passed
-  YouTube's API compliance audit are locked to private, and the channel owner cannot change
-  that in Studio (https://support.google.com/youtube/answer/7300965). To publish
-  automatically, the project must pass the audit: https://support.google.com/youtube/contact/yt_api_form
-  (free, but approval is not guaranteed for personal tools). Until then, the videos are made and
-  uploaded automatically but must be re-uploaded by hand from the YouTube app to go public.
-- **Quota.** Each upload costs 1,600 of the free 10,000 daily units, so 2 a day is fine.
-- **Original value.** The videos are news summaries with source links. YouTube can
-  limit channels that post mass-produced, repetitive content, so check the first
-  videos, vary the topics, and consider adding your own commentary or gameplay.
-- **Gameplay clips** you add yourself should be your own footage; avoid copyrighted music.
+## Make.com notes
+- `video_url` is a Google Drive download link. It only opens for Make if the file or folder is shared
+  "Anyone with the link: Viewer". Without that, use a Make **Google Drive > Download a file** module with `drive_file_id`.
+- The webhook answers "Accepted" at once, so the script cannot know whether Make later fails to post; check the
+  scenario's history in Make.
+- `trending_audio` is only a suggestion for you: Facebook, Instagram and YouTube APIs cannot add their trending music.
+  Direct mode ignores it.
 
 ## Files
-
-| File | Purpose |
-| --- | --- |
-| `generate.py` | Finds topics and builds the videos |
-| `ai.py` | Gemini script writer and AI image download |
-| `upload.py` | Uploads queued videos |
-| `get_token.py` | Run once locally to get the refresh token |
-| `config.json` | Default privacy, category, tags, description template |
-| `.github/workflows/upload.yml` | The schedule |
-| `queue/` | Videos waiting to upload |
-| `uploaded/` | Records of finished uploads |
+`main.py` (the poster), `facebook.py`, `instagram.py`, `youtube.py` (direct posting), `.github/workflows/daily_reels.yml`.

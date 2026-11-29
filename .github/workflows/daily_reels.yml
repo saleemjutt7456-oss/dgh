@@ -1,0 +1,48 @@
+name: Daily Vibes Reels
+
+# Morning 03:00 UTC = 08:00 Pakistan time, evening 14:00 UTC = 19:00 Pakistan time (GitHub can start a run
+# 10-40 minutes late). Each run posts the next row whose Status is "Generated (Ready to Post)".
+on:
+  schedule:
+    - cron: "0 3 * * *"
+    - cron: "0 14 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "1 = show the next row and its video, do not post"
+        default: "0"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-vibes
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Post the next Reel
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
+          # only needed when MAKE_WEBHOOK_URL is not used (direct posting)
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: python main.py
