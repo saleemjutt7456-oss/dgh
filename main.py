@@ -16,6 +16,8 @@ Environment
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 import tempfile
 from datetime import datetime, timedelta, timezone
@@ -156,8 +158,68 @@ def download(drive, file_id, dest):
     print(f"  downloaded {os.path.getsize(dest) / 1e6:.1f} MB")
 
 
+# ----------------------------------------------------------------------------- background music
+AUDIO_EXT = (".mp3", ".m4a", ".aac", ".wav", ".ogg", ".opus", ".flac", ".mp4")
+
+
+def fetch_music(drive, url, dest):
+    """Download the music behind the sheet's Source URL: a Google Drive file or a direct audio link. True if saved."""
+    url = (url or "").strip()
+    m = re.search(r"drive\.google\.com/(?:file/d/|open\?id=|uc\?(?:[^ ]*&)?id=)([\w-]{20,})", url)
+    try:
+        if m:
+            try:
+                download(drive, m.group(1), dest)
+                return True
+            except Exception:
+                url = f"https://drive.google.com/uc?export=download&id={m.group(1)}"
+        resp = requests.get(url, stream=True, timeout=60, headers={"User-Agent": "Mozilla/5.0"})
+        ctype = resp.headers.get("content-type", "").lower()
+        if resp.status_code != 200 or not (ctype.startswith(("audio/", "video/")) or "octet-stream" in ctype
+                                           or url.lower().split("?")[0].endswith(AUDIO_EXT)):
+            print(f"  music: the link is a web page, not an audio file (HTTP {resp.status_code}, {ctype or 'unknown'})")
+            return False
+        with open(dest, "wb") as fh:
+            for chunk in resp.iter_content(1 << 20):
+                fh.write(chunk)
+        return os.path.getsize(dest) > 10_000
+    except Exception as err:
+        print(f"  music: download failed: {err}")
+        return False
+
+
+def _probe(path, entry, select):
+    out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", select, "-show_entries", entry,
+                          "-of", "csv=p=0", path], capture_output=True, text=True).stdout.strip()
+    return out
+
+
+def add_music(video_path, music_path):
+    """Mix the music under the video (looped, trimmed, faded out). Returns the new file path or None."""
+    try:
+        duration = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                         video_path], capture_output=True, text=True).stdout.strip())
+    except ValueError:
+        return None
+    has_voice = bool(_probe(video_path, "stream=codec_type", "a"))
+    out = video_path + ".music.mp4"
+    fade = f"afade=t=in:d=0.8,afade=t=out:st={max(duration - 1.5, 0):.2f}:d=1.5"
+    if has_voice:  # keep the video's own sound, music quietly underneath
+        flt = (f"[1:a]volume=0.30,{fade}[m];[0:a][m]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]")
+    else:
+        flt = f"[1:a]volume=0.85,{fade}[a]"
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", video_path, "-stream_loop", "-1", "-i", music_path,
+           "-filter_complex", flt, "-map", "0:v:0", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
+           "-t", f"{duration:.2f}", out]
+    res = subprocess.run(cmd, capture_output=True, text=True)
+    if res.returncode != 0 or not os.path.exists(out) or os.path.getsize(out) < 10_000:
+        print(f"  music: ffmpeg failed: {res.stderr[-300:]}")
+        return None
+    return out
+
+
 # ----------------------------------------------------------------------------- posting
-def post_direct(drive, video, text, caption, hashtags):
+def post_direct(drive, video, text, caption, hashtags, music_url=""):
     """Facebook Reel + Instagram Reel + YouTube Short through the official APIs. Returns {platform: id}."""
     import facebook
     import instagram
@@ -168,6 +230,20 @@ def post_direct(drive, video, text, caption, hashtags):
     os.close(fd)
     try:
         download(drive, video["id"], path)
+        if music_url and shutil.which("ffmpeg"):
+            mfd, mpath = tempfile.mkstemp(suffix=".audio", dir="/tmp")
+            os.close(mfd)
+            try:
+                if fetch_music(drive, music_url, mpath):
+                    mixed = add_music(path, mpath)
+                    if mixed:
+                        os.replace(mixed, path)
+                        print("  background music added from Source URL")
+                else:
+                    print("  no usable music from Source URL: posting the video as it is")
+            finally:
+                if os.path.exists(mpath):
+                    os.remove(mpath)
         if page and token:
             try:
                 results["Facebook"] = facebook.post_reel(page, token, path, text)
@@ -209,6 +285,7 @@ def main():
         sys.exit("The sheet has no 'Status' column.")
     c_cap = find_col(headers, "Viral Caption (Roman Urdu + English)", "Viral Caption", contains=("caption",))
     c_tags = find_col(headers, "Hashtags", contains=("hashtag",))
+    c_src = find_col(headers, "Source URL", "Music URL", "Audio URL", "Music Link", contains=("source",))
     c_audio = find_col(headers, "Recommended Trending Audio", contains=("trending audio", "audio"))
 
     target = next(((n, r) for n, r in enumerate(rows, start=2) if norm(cell(r, c_status)) == norm(READY)), None)
@@ -225,9 +302,10 @@ def main():
         print("  Add a column 'File Name' (or 'Drive File ID') to the sheet with the video's file name.")
         return 1
     caption, hashtags, audio = cell(row, c_cap), cell(row, c_tags), cell(row, c_audio)
+    source = cell(row, c_src) if c_src is not None else ""
     text = "\n\n".join(x for x in (caption, hashtags) if x)
     print(f"  video: {video['name']} ({video['id']})")
-    print(f"  caption: {caption[:80]!r}\n  hashtags: {hashtags[:60]!r}\n  trending audio: {audio[:60]!r}")
+    print(f"  caption: {caption[:80]!r}\n  hashtags: {hashtags[:60]!r}\n  trending audio: {audio[:60]!r}\n  source url (music): {source[:120]!r}")
     if dry:
         print("Dry run: nothing sent, sheet unchanged.")
         return 0
@@ -236,7 +314,7 @@ def main():
     stamp = datetime.now(PKT).strftime("%Y-%m-%d %H:%M PKT")
     try:
         if True:
-            results = post_direct(drive, video, text, caption, hashtags)
+            results = post_direct(drive, video, text, caption, hashtags, source)
             if not results:
                 raise RuntimeError("no platform accepted the video")
             done = ", ".join(results)
