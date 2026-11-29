@@ -2,16 +2,13 @@
 """Daily Vibes Reels Series: post the next ready Reel from Google Drive / Google Sheets.
 
 Finds the next row of the "Reels Queue" tab whose Status is "Generated (Ready to Post)", finds its .mp4 in the
-Drive folder, and sends it out for Facebook Reels, Instagram Reels and YouTube Shorts:
-  * MAKE_WEBHOOK_URL set  -> a JSON message goes to your Make.com webhook (video link + caption + hashtags + audio)
-  * otherwise, if the Meta / YouTube secrets exist -> the script posts directly with the Graph and YouTube APIs
+Drive folder, and posts it directly to Facebook Reels, Instagram Reels and YouTube Shorts with the Graph and
+YouTube APIs (no Make.com; a platform whose secrets are missing is skipped).
 Then the row's Status becomes "Posted (<time> PKT)". The row is marked "Posting" first so it can never post twice.
 
 Environment
   GOOGLE_SERVICE_ACCOUNT_JSON   service account key (the JSON text)                         required
-  MAKE_WEBHOOK_URL              Make.com custom webhook URL                                  webhook mode
-  FB_PAGE_ID, FB_PAGE_TOKEN, IG_USER_ID, YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN   direct mode
-  POST_MODE                     webhook | direct | auto (default auto: webhook if MAKE_WEBHOOK_URL is set)
+  FB_PAGE_ID, FB_PAGE_TOKEN, IG_USER_ID, YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN   per platform
   YT_PRIVACY                    public (default) | unlisted | private
   DRY_RUN=1                     show what would be posted, change nothing
   DRIVE_FOLDER_ID, SHEET_ID, SHEET_TAB, READY_STATUS   override the defaults below
@@ -141,13 +138,6 @@ def download(drive, file_id, dest):
 
 
 # ----------------------------------------------------------------------------- posting
-def send_webhook(url, payload):
-    resp = requests.post(url, json=payload, timeout=120)
-    if not 200 <= resp.status_code < 300:
-        raise RuntimeError(f"Make webhook answered HTTP {resp.status_code}: {resp.text[:200]}")
-    print(f"  Make webhook accepted the post (HTTP {resp.status_code}: {resp.text[:60]!r})")
-
-
 def post_direct(drive, video, text, caption, hashtags):
     """Facebook Reel + Instagram Reel + YouTube Short through the official APIs. Returns {platform: id}."""
     import facebook
@@ -190,12 +180,7 @@ def post_direct(drive, video, text, caption, hashtags):
 # ----------------------------------------------------------------------------- main
 def main():
     dry = os.environ.get("DRY_RUN") == "1"
-    webhook = os.environ.get("MAKE_WEBHOOK_URL", "").strip()
-    mode = os.environ.get("POST_MODE", "auto").strip().lower()
-    mode = ("webhook" if webhook else "direct") if mode == "auto" else mode
-    if mode == "webhook" and not webhook:
-        sys.exit("POST_MODE is webhook but MAKE_WEBHOOK_URL is not set.")
-    print(f"Mode: {mode}{' (DRY RUN)' if dry else ''}")
+    print("Daily Vibes poster" + (" (DRY RUN)" if dry else ""))
 
     sheets, drive = google_services()
     headers, rows = read_queue(sheets)
@@ -231,15 +216,7 @@ def main():
     put(sheets, number, c_status, "Posting")  # a crash after this can never lead to a double post
     stamp = datetime.now(PKT).strftime("%Y-%m-%d %H:%M PKT")
     try:
-        if mode == "webhook":
-            send_webhook(webhook, {
-                "row": number, "file_name": video["name"], "drive_file_id": video["id"],
-                "video_url": f"https://drive.google.com/uc?export=download&id={video['id']}",
-                "drive_view_url": f"https://drive.google.com/file/d/{video['id']}/view",
-                "caption": caption, "hashtags": hashtags, "full_text": text, "trending_audio": audio,
-                "platforms": ["facebook_reels", "instagram_reels", "youtube_shorts"], "sent_at": stamp})
-            done = "Make webhook"
-        else:
+        if True:
             results = post_direct(drive, video, text, caption, hashtags)
             if not results:
                 raise RuntimeError("no platform accepted the video")
