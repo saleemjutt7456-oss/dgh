@@ -244,7 +244,9 @@ def post_direct(drive, video, text, caption, hashtags):
     os.close(fd)
     try:
         download(drive, video["id"], path)
-        if shutil.which("ffmpeg"):
+        if not shutil.which("ffmpeg"):
+            print("  music: ffmpeg is not installed on this runner, posting without music")
+        else:
             mfd, mpath = tempfile.mkstemp(suffix=".audio", dir="/tmp")
             os.close(mfd)
             try:
