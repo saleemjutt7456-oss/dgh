@@ -124,7 +124,26 @@ def match_video(row, headers, videos):
         return names[wanted]
     blob = norm(" ".join(row))
     hits = [v for v in videos if norm(v["name"]) in blob or norm(os.path.splitext(v["name"])[0]) in blob]
-    return max(hits, key=lambda v: len(v["name"])) if hits else None
+    if hits:
+        return max(hits, key=lambda v: len(v["name"]))
+    # fuzzy: compare the words of the row text (title / concept) with the words of each file name
+    def words(t):
+        return {w for w in re.split(r"[^a-z0-9]+", t.lower()) if len(w) > 1}
+    row_words = words(" ".join(row))
+    scored = []
+    for v in videos:
+        w = words(os.path.splitext(v["name"])[0])
+        if w:
+            scored.append((len(w & row_words) / len(w), v))
+    scored.sort(key=lambda x: -x[0])
+    if scored and scored[0][0] >= 0.6 and (len(scored) == 1 or scored[0][0] > scored[1][0]):
+        print(f"  matched by similar words: {scored[0][1]['name']} ({scored[0][0]:.0%})")
+        return scored[0][1]
+    mp4s = [v for v in videos if v["name"].lower().endswith(".mp4")]
+    if len(mp4s) == 1:
+        print(f"  only one .mp4 in the folder, using it: {mp4s[0]['name']}")
+        return mp4s[0]
+    return None
 
 
 def download(drive, file_id, dest):
