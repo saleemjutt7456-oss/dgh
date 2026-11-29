@@ -40,7 +40,7 @@ column with the exact `.mp4` name if your sheet has none. The first run logs the
    and posts nothing. Then run it with `0`.
 
 ## Notes
-- Background music: the script uses the row's `Source URL` if it is a Google Drive file or direct audio link, otherwise a track from the Drive `Music` folder (name matching the row, else rotating). Put only licensed or royalty-free tracks there. `Recommended Trending Audio` is only logged: the APIs cannot add Facebook or Instagram library music.
+- Background music: a random track from the Drive `Music` folder is mixed under every video (the sheet's `Source URL` is ignored). Put only licensed or royalty-free tracks there. `Recommended Trending Audio` is only logged: the APIs cannot add Facebook or Instagram library music.
 
 ## Files
 `main.py` (the poster), `facebook.py`, `instagram.py`, `youtube.py`, `.github/workflows/daily_reels.yml`.

@@ -15,6 +15,7 @@ Environment
 """
 import json
 import os
+import random
 import re
 import shutil
 import subprocess
@@ -201,18 +202,6 @@ def list_music(drive):
         return []
 
 
-def pick_track(tracks, row_text, seed):
-    """A track whose name words appear in the row (title / audio idea), otherwise rotate through the folder."""
-    def words(t):
-        return {w for w in re.split(r"[^a-z0-9]+", t.lower()) if len(w) > 2}
-    rw = words(row_text)
-    best = max(tracks, key=lambda t: len(words(os.path.splitext(t["name"])[0]) & rw))
-    if words(os.path.splitext(best["name"])[0]) & rw:
-        return best
-    tracks = sorted(tracks, key=lambda t: t["name"])
-    return tracks[seed % len(tracks)]
-
-
 def _probe(path, entry, select):
     out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", select, "-show_entries", entry,
                           "-of", "csv=p=0", path], capture_output=True, text=True).stdout.strip()
@@ -244,7 +233,7 @@ def add_music(video_path, music_path):
 
 
 # ----------------------------------------------------------------------------- posting
-def post_direct(drive, video, text, caption, hashtags, music_url="", row_text="", row_number=0):
+def post_direct(drive, video, text, caption, hashtags):
     """Facebook Reel + Instagram Reel + YouTube Short through the official APIs. Returns {platform: id}."""
     import facebook
     import instagram
@@ -260,17 +249,14 @@ def post_direct(drive, video, text, caption, hashtags, music_url="", row_text=""
             os.close(mfd)
             try:
                 got = False
-                if music_url:
-                    got = fetch_music(drive, music_url, mpath)
-                if not got:
-                    tracks = list_music(drive)
-                    if tracks:
-                        track = pick_track(tracks, row_text, row_number)
-                        print(f"  music: using '{track['name']}' from the Music folder")
-                        download(drive, track["id"], mpath)
-                        got = True
-                    else:
-                        print("  music: the Music folder has no audio files yet")
+                tracks = list_music(drive)
+                if tracks:
+                    track = random.choice(tracks)
+                    print(f"  music: random track '{track['name']}' from the Music folder")
+                    download(drive, track["id"], mpath)
+                    got = True
+                else:
+                    print("  music: the Music folder has no audio files yet")
                 if got:
                     mixed = add_music(path, mpath)
                     if mixed:
@@ -322,7 +308,6 @@ def main():
         sys.exit("The sheet has no 'Status' column.")
     c_cap = find_col(headers, "Viral Caption (Roman Urdu + English)", "Viral Caption", contains=("caption",))
     c_tags = find_col(headers, "Hashtags", contains=("hashtag",))
-    c_src = find_col(headers, "Source URL", "Music URL", "Audio URL", "Music Link", contains=("source",))
     c_audio = find_col(headers, "Recommended Trending Audio", contains=("trending audio", "audio"))
 
     target = next(((n, r) for n, r in enumerate(rows, start=2) if norm(cell(r, c_status)) == norm(READY)), None)
@@ -339,10 +324,9 @@ def main():
         print("  Add a column 'File Name' (or 'Drive File ID') to the sheet with the video's file name.")
         return 1
     caption, hashtags, audio = cell(row, c_cap), cell(row, c_tags), cell(row, c_audio)
-    source = cell(row, c_src) if c_src is not None else ""
     text = "\n\n".join(x for x in (caption, hashtags) if x)
     print(f"  video: {video['name']} ({video['id']})")
-    print(f"  caption: {caption[:80]!r}\n  hashtags: {hashtags[:60]!r}\n  trending audio: {audio[:60]!r}\n  source url (music): {source[:120]!r}")
+    print(f"  caption: {caption[:80]!r}\n  hashtags: {hashtags[:60]!r}\n  trending audio: {audio[:60]!r}")
     if dry:
         print("Dry run: nothing sent, sheet unchanged.")
         return 0
@@ -351,7 +335,7 @@ def main():
     stamp = datetime.now(PKT).strftime("%Y-%m-%d %H:%M PKT")
     try:
         if True:
-            results = post_direct(drive, video, text, caption, hashtags, source, " ".join(row), number)
+            results = post_direct(drive, video, text, caption, hashtags)
             if not results:
                 raise RuntimeError("no platform accepted the video")
             done = ", ".join(results)
