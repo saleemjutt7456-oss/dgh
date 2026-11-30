@@ -1,58 +1,52 @@
 
 ======== PAGE ========
-Any of the pages_read_engagement, pages_manage_metadata,
-        pages_read_user_content, pages_manage_ads, pages_show_list or
-        pages
+{'name': 'Noor Vibes', 'category': 'Digital creator', 'fan_count': 1, 'followers_count': 1, 'link': 'https://www.facebook.com/1535437852977608', 'verification_status': 'not_verified', 'is_published': True, 'id': '1535437852977608'}
 
 ======== PAGE INSIGHTS (last 28 days; metrics Meta still offers) ========
-  page_media_view                        - Any of the pages_read_engagement, pages_manage_metadata,
-        pages_read_user_content, pages_manage_ads, pages_show_list or
-        pages
-  page_total_media_view_unique           - Any of the pages_read_engagement, pages_manage_metadata,
-        pages_read_user_content, pages_manage_ads, pages_show_list or
-        pages
-  page_views_total                       - Any of the pages_read_engagement, pages_manage_metadata,
-        pages_read_user_content, pages_manage_ads, pages_show_list or
-        pages
-  page_post_engagements                  - Any of the pages_read_engagement, pages_manage_metadata,
-        pages_read_user_content, pages_manage_ads, pages_show_list or
-        pages
-  page_daily_follows_unique              - Any of the pages_read_engagement, pages_manage_metadata,
-        pages_read_user_content, pages_manage_ads, pages_show_list or
-        pages
-  page_follows                           - Any of the pages_read_engagement, pages_manage_metadata,
-        pages_read_user_content, pages_manage_ads, pages_show_list or
-        pages
-  page_video_views                       - Any of the pages_read_engagement, pages_manage_metadata,
-        pages_read_user_content, pages_manage_ads, pages_show_list or
-        pages
-  page_impressions                       - Any of the pages_read_engagement, pages_manage_metadata,
-        pages_read_user_content, pages_manage_ads, pages_show_list or
-        pages
-  page_impressions_unique                - Any of the pages_read_engagement, pages_manage_metadata,
-        pages_read_user_content, pages_manage_ads, pages_show_list or
-        pages
-  page_fan_adds                          - Any of the pages_read_engagement, pages_manage_metadata,
-        pages_read_user_content, pages_manage_ads, pages_show_list or
-        pages
-  page_fan_removes                       - Any of the pages_read_engagement, pages_manage_metadata,
-        pages_read_user_content, pages_manage_ads, pages_show_list or
-        pages
-  page_actions_post_reactions_total      - Any of the pages_read_engagement, pages_manage_metadata,
-        pages_read_user_content, pages_manage_ads, pages_show_list or
-        pages
+  page_media_view                        0
+  page_total_media_view_unique           0
+  page_views_total                       0
+  page_post_engagements                  0
+  page_daily_follows_unique              0
+  page_follows                           0
+  page_video_views                       0
+  page_impressions                       - (#100) The value must be a valid insights metric
+  page_impressions_unique                - (#100) The value must be a valid insights metric
+  page_fan_adds                          - (#100) The value must be a valid insights metric
+  page_fan_removes                       - (#100) The value must be a valid insights metric
+  page_actions_post_reactions_total      0
+  page_media_view per day (last 14): [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 
 ======== RECENT POSTS AND REELS ========
+  reel metric post_impressions_unique: not available ((#100) The value must be a valid insights metric)
+  reel metric post_video_views: not available (An unknown error has occurred.)
+2026-11-30T19:11 photo/post react=0 com=0 sh=0  | Purani kitabon ke darmiyan ankahi yaadein, aur chaandni raat mein jhee
+2026-11-30T19:10 reel       react=None com=None sh=None {'blue_reels_play_count': 3, 'post_video_avg_time_watched': 0, 'post_video_view_time': 0, 'post_video_social_actions': 0, 'fb_reels_total_plays': 7, 'fb_reels_replay_count': 4} | Purani kitabon ke darmiyan ankahi yaadein, aur chaandni raat mein jhee
+2026-11-30T03:54 reel       react=None com=None sh=None {'blue_reels_play_count': 2, 'post_video_avg_time_watched': 49477, 'post_video_view_time': 49477, 'post_video_social_actions': 0, 'fb_reels_total_plays': 4, 'fb_reels_replay_count': 2} | Subah ki pehli dhoop, taaza phoolon ki khushboo, aur dil ka sukoon... 
+2026-11-29T17:53 reel       react=None com=None sh=None {'blue_reels_play_count': 5, 'post_video_avg_time_watched': 12139, 'post_video_view_time': 48557, 'post_video_social_actions': 0, 'fb_reels_total_plays': 7, 'fb_reels_replay_count': 2} | Kabhi kabhi shehar ke shor se door, paharon ki khamoshi aur thandi haw
+2026-11-29T17:27 reel       react=None com=None sh=None {'blue_reels_play_count': 3, 'post_video_avg_time_watched': 26440, 'post_video_view_time': 52880, 'post_video_social_actions': 0, 'fb_reels_total_plays': 6, 'fb_reels_replay_count': 3} | Raat ka safar, khirki par barish ki boondein, aur dil ka sukoon... 🌧️🚆
+2026-11-29T15:44 reel       react=None com=None sh=None {'blue_reels_play_count': 5, 'post_video_avg_time_watched': 9431, 'post_video_view_time': 37724, 'post_video_social_actions': 0, 'fb_reels_total_plays': 8, 'fb_reels_replay_count': 3} | Kuch shaamein sirf chai, thandi hawa aur khamoshi mangti hain... ✨☕
+
+#
+2026-11-29T11:46 photo/post react=0 com=0 sh=0  | 
+2026-11-29T11:46 photo/post react=0 com=0 sh=0  | 
 
 ======== WHAT WORKS ========
-  best photo/posts: []
+  photo/post: 3 posts, average engagement score 0.0, best 0
+  reels: 5, plays average 3.6, max 5, all zero: False
+  best photo/posts: [('2026-11-30', 'Purani kitabon ke darmiyan ankahi yaadei', 0, 0), ('2026-11-29', '', 0, 0), ('2026-11-29', '', 0, 0)]
 
 ======== INSTAGRAM ========
-  no Instagram account linked to this Page
+{'username': 'noorai0704', 'followers_count': 8, 'media_count': 5}
+  2026-11-30T19:11 REELS likes=0 comments=0 | Purani kitabon ke darmiyan ankahi yaadein, aur cha
+  2026-11-30T03:55 REELS likes=5 comments=0 | Subah ki pehli dhoop, taaza phoolon ki khushboo, a
+  2026-11-29T17:53 REELS likes=1 comments=0 | Kabhi kabhi shehar ke shor se door, paharon ki kha
+  2026-11-29T17:28 REELS likes=3 comments=0 | Raat ka safar, khirki par barish ki boondein, aur 
+  2026-11-29T15:45 REELS likes=1 comments=0 | Kuch shaamein sirf chai, thandi hawa aur khamoshi 
 
 ======== OUR POSTING LOG (uploaded/*.json) ========
   0 records; per day (photos, reels):
   titles: []
 
 ======== PERMISSIONS THE TOKEN HOLDS ========
-   
+   manage_fundraisers, read_insights, publish_video, catalog_management, ads_mcp_management, pages_show_list, ads_management, ads_read, business_management, pages_messaging, instagram_basic, instagram_manage_comments, instagram_manage_insights, instagram_content_publish, leads_retrieval, whatsapp_business_management, instagram_manage_messages, pages_read_engagement, pages_manage_metadata, pages_read_user_content, pages_manage_ads, pages_manage_posts, pages_manage_engagement, whatsapp_business_messaging, instagram_shopping_tag_products, instagram_branded_content_brand, instagram_branded_content_creator, instagram_branded_content_ads_brand, instagram_manage_events, instagram_manage_upcoming_events, instagram_creator_marketplace_discovery, instagram_creator_marketplace_messaging, facebook_creator_marketplace_discovery, instagram_manage_contents, facebook_branded_content_ads_brand, instagram_manage_engagement, public_profile
