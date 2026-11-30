@@ -217,6 +217,8 @@ def pick_start(music_path, need):
                                       music_path], capture_output=True, text=True).stdout.strip())
     except ValueError:
         return 0.0
+    if total <= 75:  # a short clip (about 30 s) is used from its very beginning
+        return 0.0
     last = total - need - 2
     if last <= 3:
         return 0.0
@@ -258,7 +260,7 @@ def add_music(video_path, music_path):
         return None
     has_voice = bool(_probe(video_path, "stream=codec_type", "a"))
     out = video_path + ".music.mp4"
-    fade = f"afade=t=in:d=0.8,afade=t=out:st={max(duration - 1.5, 0):.2f}:d=1.5"
+    fade = f"afade=t=out:st={max(duration - 1.0, 0):.2f}:d=1.0"  # full volume from the first frame, short fade at the end
     loud = "loudnorm=I=-14:TP=-1.5:LRA=11"  # the music is always loud and evenly loud, whatever the video contains
     if has_voice:  # the video's own sound stays audible but quieter than the music
         flt = (f"[1:a]{loud},{fade}[m];[0:a]volume=0.35[v];[v][m]amix=inputs=2:duration=first:normalize=0,"
