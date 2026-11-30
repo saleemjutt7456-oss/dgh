@@ -41,7 +41,7 @@ column with the exact `.mp4` name if your sheet has none. The first run logs the
 
 ## Notes
 - After a successful post the video is moved to the Drive trash (recoverable for 30 days). Set `DELETE_AFTER_POST=0` to keep it. Music files are never touched.
-- Background music: a random track from the Drive `Music` folder is mixed under every video (the sheet's `Source URL` is ignored). Put only licensed or royalty-free tracks there. `Recommended Trending Audio` is only logged: the APIs cannot add Facebook or Instagram library music.
+- Background music: a random track from the Drive `Music` folder is mixed under every video, starting at a random point in its loudest part (voice/chorus), not at the beginning of the song (the sheet's `Source URL` is ignored). Put only licensed or royalty-free tracks there. `Recommended Trending Audio` is only logged: the APIs cannot add Facebook or Instagram library music.
 
 ## Files
 `main.py` (the poster), `facebook.py`, `instagram.py`, `youtube.py`, `.github/workflows/daily_reels.yml`.

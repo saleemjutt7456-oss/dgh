@@ -209,6 +209,46 @@ def _probe(path, entry, select):
     return out
 
 
+def pick_start(music_path, need):
+    """Where in a long track to start: a random point inside its loudest sections (usually where the voice / chorus is),
+    skipping the quiet intro and the ending. Returns seconds."""
+    try:
+        total = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                      music_path], capture_output=True, text=True).stdout.strip())
+    except ValueError:
+        return 0.0
+    last = total - need - 2
+    if last <= 3:
+        return 0.0
+    first = min(10.0, last / 3)
+    levels = []
+    res = subprocess.run(["ffmpeg", "-v", "error", "-i", music_path, "-vn", "-af",
+                          "aresample=8000,asetnsamples=n=8000:p=0,astats=metadata=1:reset=1,"
+                          "ametadata=print:key=lavfi.astats.Overall.RMS_level:file=-", "-f", "null", "-"],
+                         capture_output=True, text=True)
+    for line in res.stdout.splitlines():
+        if "RMS_level=" in line:
+            val = line.split("=", 1)[1].strip()
+            try:
+                levels.append(max(float(val), -90.0))
+            except ValueError:
+                levels.append(-90.0)
+    span = int(need) + 1
+    starts = list(range(int(first), int(last) + 1))
+    if len(levels) < span + 2 or not starts:
+        return round(random.uniform(first, last), 1)
+    scored = []
+    for st in starts:
+        win = levels[st:st + span]
+        if len(win) == span:
+            scored.append((sum(win) / span, st))
+    if not scored:
+        return round(random.uniform(first, last), 1)
+    scored.sort(reverse=True)
+    top = scored[:max(3, len(scored) // 6)]  # loudest sixth of all possible starts
+    return float(random.choice(top)[1])
+
+
 def add_music(video_path, music_path):
     """Mix the music under the video (looped, trimmed, faded out). Returns the new file path or None."""
     try:
@@ -223,7 +263,9 @@ def add_music(video_path, music_path):
         flt = (f"[1:a]volume=0.30,{fade}[m];[0:a][m]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]")
     else:
         flt = f"[1:a]volume=0.85,{fade}[a]"
-    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", video_path, "-stream_loop", "-1", "-i", music_path,
+    start = pick_start(music_path, duration)
+    print(f"  music starts at {start:.0f}s of the track")
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", video_path, "-stream_loop", "-1", "-ss", f"{start:.2f}", "-i", music_path,
            "-filter_complex", flt, "-map", "0:v:0", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
            "-t", f"{duration:.2f}", out]
     res = subprocess.run(cmd, capture_output=True, text=True)
