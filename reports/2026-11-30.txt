@@ -1,0 +1,58 @@
+
+======== PAGE ========
+Any of the pages_read_engagement, pages_manage_metadata,
+        pages_read_user_content, pages_manage_ads, pages_show_list or
+        pages
+
+======== PAGE INSIGHTS (last 28 days; metrics Meta still offers) ========
+  page_media_view                        - Any of the pages_read_engagement, pages_manage_metadata,
+        pages_read_user_content, pages_manage_ads, pages_show_list or
+        pages
+  page_total_media_view_unique           - Any of the pages_read_engagement, pages_manage_metadata,
+        pages_read_user_content, pages_manage_ads, pages_show_list or
+        pages
+  page_views_total                       - Any of the pages_read_engagement, pages_manage_metadata,
+        pages_read_user_content, pages_manage_ads, pages_show_list or
+        pages
+  page_post_engagements                  - Any of the pages_read_engagement, pages_manage_metadata,
+        pages_read_user_content, pages_manage_ads, pages_show_list or
+        pages
+  page_daily_follows_unique              - Any of the pages_read_engagement, pages_manage_metadata,
+        pages_read_user_content, pages_manage_ads, pages_show_list or
+        pages
+  page_follows                           - Any of the pages_read_engagement, pages_manage_metadata,
+        pages_read_user_content, pages_manage_ads, pages_show_list or
+        pages
+  page_video_views                       - Any of the pages_read_engagement, pages_manage_metadata,
+        pages_read_user_content, pages_manage_ads, pages_show_list or
+        pages
+  page_impressions                       - Any of the pages_read_engagement, pages_manage_metadata,
+        pages_read_user_content, pages_manage_ads, pages_show_list or
+        pages
+  page_impressions_unique                - Any of the pages_read_engagement, pages_manage_metadata,
+        pages_read_user_content, pages_manage_ads, pages_show_list or
+        pages
+  page_fan_adds                          - Any of the pages_read_engagement, pages_manage_metadata,
+        pages_read_user_content, pages_manage_ads, pages_show_list or
+        pages
+  page_fan_removes                       - Any of the pages_read_engagement, pages_manage_metadata,
+        pages_read_user_content, pages_manage_ads, pages_show_list or
+        pages
+  page_actions_post_reactions_total      - Any of the pages_read_engagement, pages_manage_metadata,
+        pages_read_user_content, pages_manage_ads, pages_show_list or
+        pages
+
+======== RECENT POSTS AND REELS ========
+
+======== WHAT WORKS ========
+  best photo/posts: []
+
+======== INSTAGRAM ========
+  no Instagram account linked to this Page
+
+======== OUR POSTING LOG (uploaded/*.json) ========
+  0 records; per day (photos, reels):
+  titles: []
+
+======== PERMISSIONS THE TOKEN HOLDS ========
+   
