@@ -259,10 +259,12 @@ def add_music(video_path, music_path):
     has_voice = bool(_probe(video_path, "stream=codec_type", "a"))
     out = video_path + ".music.mp4"
     fade = f"afade=t=in:d=0.8,afade=t=out:st={max(duration - 1.5, 0):.2f}:d=1.5"
-    if has_voice:  # keep the video's own sound, music quietly underneath
-        flt = (f"[1:a]volume=0.30,{fade}[m];[0:a][m]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]")
+    loud = "loudnorm=I=-14:TP=-1.5:LRA=11"  # the music is always loud and evenly loud, whatever the video contains
+    if has_voice:  # the video's own sound stays audible but quieter than the music
+        flt = (f"[1:a]{loud},{fade}[m];[0:a]volume=0.35[v];[v][m]amix=inputs=2:duration=first:normalize=0,"
+               f"alimiter=limit=0.95[a]")
     else:
-        flt = f"[1:a]volume=0.85,{fade}[a]"
+        flt = f"[1:a]{loud},{fade}[a]"
     start = pick_start(music_path, duration)
     print(f"  music starts at {start:.0f}s of the track")
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", video_path, "-stream_loop", "-1", "-ss", f"{start:.2f}", "-i", music_path,
