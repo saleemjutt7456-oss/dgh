@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install requests
+      - run: pip install requests google-api-python-client google-auth
       - name: Analyze
         env:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
@@ -22,6 +22,12 @@ jobs:
         run: |
           mkdir -p reports
           python analyze_page.py | tee "reports/$(date -u +%F).txt"
+      - name: Copy the report to Google Sheets (for Gemini)
+        continue-on-error: true
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          SHEET_ID: 11-WW2GI1S4K6wrr9raVN-ZEUmaWPL8RMAV7OXbwb0b4
+        run: python push_report.py "reports/$(date -u +%F).txt"
       - name: Save the report
         run: |
           git config user.name "github-actions"
