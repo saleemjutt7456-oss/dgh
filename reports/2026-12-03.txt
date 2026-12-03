@@ -20,6 +20,10 @@
 ======== RECENT POSTS AND REELS ========
   reel metric post_impressions_unique: not available ((#100) The value must be a valid insights metric)
   reel metric post_video_views: not available (An unknown error has occurred.)
+2026-12-03T16:53 photo/post react=0 com=0 sh=0  | Samandar ki thandi hawa, lehron ka shor, aur sitaron bhari raat mein a
+2026-12-03T16:52 reel       react=None com=None sh=None {'blue_reels_play_count': 0, 'post_video_avg_time_watched': 0, 'post_video_view_time': 0, 'post_video_social_actions': 0, 'fb_reels_total_plays': 0, 'fb_reels_replay_count': 0} | Samandar ki thandi hawa, lehron ka shor, aur sitaron bhari raat mein a
+2026-12-03T16:37 photo/post react=0 com=0 sh=0  | Samandar ki thandi hawa, lehron ka shor, aur sitaron bhari raat mein a
+2026-12-03T16:36 reel       react=None com=None sh=None {'blue_reels_play_count': 0, 'post_video_avg_time_watched': 0, 'post_video_view_time': 0, 'post_video_social_actions': 0, 'fb_reels_total_plays': 0, 'fb_reels_replay_count': 0} | Samandar ki thandi hawa, lehron ka shor, aur sitaron bhari raat mein a
 2026-12-03T04:58 photo/post react=0 com=0 sh=0  | Jangal ki khamosh subah, behta chashma, kudrat ke rang aur parindon ki
 2026-12-03T04:58 reel       react=None com=None sh=None {'blue_reels_play_count': 0, 'post_video_avg_time_watched': 0, 'post_video_view_time': 0, 'post_video_social_actions': 0, 'fb_reels_total_plays': 0, 'fb_reels_replay_count': 0} | Jangal ki khamosh subah, behta chashma, kudrat ke rang aur parindon ki
 2026-12-02T16:02 photo/post react=0 com=0 sh=0  | Bheegi hui purani galiyan, sheeshay par girti barish ki boondein, aur 
@@ -44,12 +48,13 @@
 2026-11-29T11:46 photo/post react=0 com=0 sh=0  | 
 
 ======== WHAT WORKS ========
-  photo/post: 9 posts, average engagement score 0.0, best 0
-  reels: 11, plays average 2.0, max 5, all zero: False
-  best photo/posts: [('2026-12-03', 'Jangal ki khamosh subah, behta chashma, ', 0, 0), ('2026-12-02', 'Bheegi hui purani galiyan, sheeshay par ', 0, 0), ('2026-12-02', 'Subah ki pehli kiran, train ki khirki se', 0, 0), ('2026-12-01', 'Raat ki khamosh sarak, purani dhunein, a', 0, 0), ('2026-12-01', 'December ki pehli subah, girte hue suneh', 0, 0)]
+  photo/post: 11 posts, average engagement score 0.0, best 0
+  reels: 13, plays average 1.7, max 5, all zero: False
+  best photo/posts: [('2026-12-03', 'Samandar ki thandi hawa, lehron ka shor,', 0, 0), ('2026-12-03', 'Samandar ki thandi hawa, lehron ka shor,', 0, 0), ('2026-12-03', 'Jangal ki khamosh subah, behta chashma, ', 0, 0), ('2026-12-02', 'Bheegi hui purani galiyan, sheeshay par ', 0, 0), ('2026-12-02', 'Subah ki pehli kiran, train ki khirki se', 0, 0)]
 
 ======== INSTAGRAM ========
-{'username': 'noorai0704', 'followers_count': 8, 'media_count': 11}
+{'username': 'noorai0704', 'followers_count': 8, 'media_count': 12}
+  2026-12-03T16:53 REELS likes=1 comments=0 | Samandar ki thandi hawa, lehron ka shor, aur sitar
   2026-12-03T04:58 REELS likes=10 comments=0 | Jangal ki khamosh subah, behta chashma, kudrat ke 
   2026-12-02T16:02 REELS likes=1 comments=0 | Bheegi hui purani galiyan, sheeshay par girti bari
   2026-12-02T04:53 REELS likes=1 comments=0 | Subah ki pehli kiran, train ki khirki se guzarte s
