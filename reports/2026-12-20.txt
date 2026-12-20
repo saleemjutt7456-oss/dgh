@@ -1,0 +1,87 @@
+
+======== PAGE ========
+{'name': 'Noor Vibes', 'category': 'Digital creator', 'fan_count': 1, 'followers_count': 1, 'link': 'https://www.facebook.com/1535437852977608', 'verification_status': 'not_verified', 'is_published': True, 'id': '1535437852977608'}
+
+======== PAGE INSIGHTS (last 28 days; metrics Meta still offers) ========
+  page_media_view                        102
+  page_total_media_view_unique           5
+  page_views_total                       3
+  page_post_engagements                  0
+  page_daily_follows_unique              1
+  page_follows                           1
+  page_video_views                       25
+  page_impressions                       - (#100) The value must be a valid insights metric
+  page_impressions_unique                - (#100) The value must be a valid insights metric
+  page_fan_adds                          - (#100) The value must be a valid insights metric
+  page_fan_removes                       - (#100) The value must be a valid insights metric
+  page_actions_post_reactions_total      0
+  page_media_view per day (last 14): [6, 5, 0, 2, 0, 0, 0, 0, 1, 0, 0, 0]
+
+======== RECENT POSTS AND REELS ========
+  reel metric post_impressions_unique: not available ((#100) The value must be a valid insights metric)
+  reel metric post_video_views: not available (An unknown error has occurred.)
+2026-12-20T18:04 photo/post react=0 com=0 sh=0  | Shaam ki thandi hawa, paharon par utarti neeli dhund aur chaandni mein
+2026-12-20T18:04 reel       react=None com=None sh=None {'blue_reels_play_count': 0, 'post_video_avg_time_watched': 0, 'post_video_view_time': 0, 'post_video_social_actions': 0, 'fb_reels_total_plays': 0, 'fb_reels_replay_count': 0} | Shaam ki thandi hawa, paharon par utarti neeli dhund aur chaandni mein
+2026-12-20T03:26 photo/post react=0 com=0 sh=0  | Subah ki dhoop mein lehrate neele aur surkh rang, lakri ke naqsh aur c
+2026-12-20T03:25 reel       react=None com=None sh=None {'blue_reels_play_count': 0, 'post_video_avg_time_watched': 0, 'post_video_view_time': 0, 'post_video_social_actions': 0, 'fb_reels_total_plays': 0, 'fb_reels_replay_count': 0} | Subah ki dhoop mein lehrate neele aur surkh rang, lakri ke naqsh aur c
+2026-12-19T14:18 photo/post react=0 com=0 sh=0  | Shaam ki neeli khamoshi, purane sitaron ke naqshe aur tootte sitaron k
+2026-12-19T14:17 reel       react=None com=None sh=None {'blue_reels_play_count': 0, 'post_video_avg_time_watched': 0, 'post_video_view_time': 0, 'post_video_social_actions': 0, 'fb_reels_total_plays': 0, 'fb_reels_replay_count': 0} | Shaam ki neeli khamoshi, purane sitaron ke naqshe aur tootte sitaron k
+2026-12-19T03:27 photo/post react=0 com=0 sh=0  | Subah ki os mein khile gulab, dhoop ki kirnein aur hawa mein udti pank
+2026-12-19T03:26 reel       react=None com=None sh=None {'blue_reels_play_count': 0, 'post_video_avg_time_watched': 0, 'post_video_view_time': 0, 'post_video_social_actions': 0, 'fb_reels_total_plays': 0, 'fb_reels_replay_count': 0} | Subah ki os mein khile gulab, dhoop ki kirnein aur hawa mein udti pank
+2026-12-18T14:35 photo/post react=0 com=0 sh=0  | Shaam ki neeli roshni, purane vinyl record ki dheemi aawaz aur sitaron
+2026-12-18T14:35 reel       react=None com=None sh=None {'blue_reels_play_count': 0, 'post_video_avg_time_watched': 0, 'post_video_view_time': 0, 'post_video_social_actions': 0, 'fb_reels_total_plays': 0, 'fb_reels_replay_count': 0} | Shaam ki neeli roshni, purane vinyl record ki dheemi aawaz aur sitaron
+2026-12-18T03:32 photo/post react=0 com=0 sh=0  | Subah ki dhund mein jheel par utarte parinde, zaitoon ke darakhton ki 
+2026-12-18T03:31 reel       react=None com=None sh=None {'blue_reels_play_count': 0, 'post_video_avg_time_watched': 0, 'post_video_view_time': 0, 'post_video_social_actions': 0, 'fb_reels_total_plays': 0, 'fb_reels_replay_count': 0} | Subah ki dhund mein jheel par utarte parinde, zaitoon ke darakhton ki 
+2026-12-17T14:37 photo/post react=0 com=0 sh=0  | Shaam ke neem-andhere mein jalte chiraagh, barish ki boondein aur jugn
+2026-12-17T14:37 reel       react=None com=None sh=None {'blue_reels_play_count': 0, 'post_video_avg_time_watched': 0, 'post_video_view_time': 0, 'post_video_social_actions': 0, 'fb_reels_total_plays': 0, 'fb_reels_replay_count': 0} | Shaam ke neem-andhere mein jalte chiraagh, barish ki boondein aur jugn
+2026-12-17T03:28 photo/post react=0 com=0 sh=0  | Subah ke khamosh paani mein aasman ka aks, anaar ke baagh ki sunehri d
+2026-12-17T03:28 reel       react=None com=None sh=None {'blue_reels_play_count': 0, 'post_video_avg_time_watched': 0, 'post_video_view_time': 0, 'post_video_social_actions': 0, 'fb_reels_total_plays': 0, 'fb_reels_replay_count': 0} | Subah ke khamosh paani mein aasman ka aks, anaar ke baagh ki sunehri d
+2026-12-16T14:39 photo/post react=0 com=0 sh=0  | Rangin sheeshon ki shaam, Sheesh Mahal ki shama aur taaron ki taraf ut
+2026-12-16T14:39 reel       react=None com=None sh=None {'blue_reels_play_count': 0, 'post_video_avg_time_watched': 0, 'post_video_view_time': 0, 'post_video_social_actions': 0, 'fb_reels_total_plays': 0, 'fb_reels_replay_count': 0} | Rangin sheeshon ki shaam, Sheesh Mahal ki shama aur taaron ki taraf ut
+2026-12-16T03:29 photo/post react=0 com=0 sh=0  | Subah ki thandi samandari hawa, rang-birangi kashtiyaan aur sahil ki g
+2026-12-16T03:29 reel       react=None com=None sh=None {'blue_reels_play_count': 0, 'post_video_avg_time_watched': 0, 'post_video_view_time': 0, 'post_video_social_actions': 0, 'fb_reels_total_plays': 0, 'fb_reels_replay_count': 0} | Subah ki thandi samandari hawa, rang-birangi kashtiyaan aur sahil ki g
+2026-12-15T15:52 photo/post react=0 com=0 sh=0  | December ki bheegi shaam, rickshaw ki khidki se shahar ki roshniyaan, 
+2026-12-15T15:52 reel       react=None com=None sh=None {'blue_reels_play_count': 1, 'post_video_avg_time_watched': 4493, 'post_video_view_time': 4493, 'post_video_social_actions': 0, 'fb_reels_total_plays': 1, 'fb_reels_replay_count': 0} | December ki bheegi shaam, rickshaw ki khidki se shahar ki roshniyaan, 
+2026-12-15T04:22 photo/post react=0 com=0 sh=0  | Subah ki dhoop, Multani neele kaam wale darwaze, resham ke rang aur bo
+2026-12-15T04:22 reel       react=None com=None sh=None {'blue_reels_play_count': 0, 'post_video_avg_time_watched': 0, 'post_video_view_time': 0, 'post_video_social_actions': 0, 'fb_reels_total_plays': 0, 'fb_reels_replay_count': 0} | Subah ki dhoop, Multani neele kaam wale darwaze, resham ke rang aur bo
+2026-12-14T15:42 photo/post react=0 com=0 sh=0  | Purani galiyon ke roshan chiraagh, dheemi qawwali ki goonj aur chandni
+2026-12-14T15:42 reel       react=None com=None sh=None {'blue_reels_play_count': 0, 'post_video_avg_time_watched': 0, 'post_video_view_time': 0, 'post_video_social_actions': 0, 'fb_reels_total_plays': 0, 'fb_reels_replay_count': 0} | Purani galiyon ke roshan chiraagh, dheemi qawwali ki goonj aur chandni
+2026-12-13T14:56 photo/post react=0 com=0 sh=0  | Subah ki pehli kiran, Hunza ki khilti khubani ki waadi aur thande paan
+2026-12-13T14:56 reel       react=None com=None sh=None {'blue_reels_play_count': 0, 'post_video_avg_time_watched': 0, 'post_video_view_time': 0, 'post_video_social_actions': 0, 'fb_reels_total_plays': 0, 'fb_reels_replay_count': 0} | Subah ki pehli kiran, Hunza ki khilti khubani ki waadi aur thande paan
+2026-12-13T04:37 photo/post react=0 com=0 sh=0  | Shaam ki hawa mein motia ki khushboo, khule aasman tale purana cinema 
+2026-12-13T04:36 reel       react=None com=None sh=None {'blue_reels_play_count': 0, 'post_video_avg_time_watched': 0, 'post_video_view_time': 0, 'post_video_social_actions': 0, 'fb_reels_total_plays': 0, 'fb_reels_replay_count': 0} | Shaam ki hawa mein motia ki khushboo, khule aasman tale purana cinema 
+
+======== WHAT WORKS ========
+  photo/post: 40 posts, average engagement score 0.0, best 0
+  reels: 25, plays average 0.3, max 3, all zero: False
+  best photo/posts: [('2026-12-20', 'Shaam ki thandi hawa, paharon par utarti', 0, 0), ('2026-12-20', 'Subah ki dhoop mein lehrate neele aur su', 0, 0), ('2026-12-19', 'Shaam ki neeli khamoshi, purane sitaron ', 0, 0), ('2026-12-19', 'Subah ki os mein khile gulab, dhoop ki k', 0, 0), ('2026-12-18', 'Shaam ki neeli roshni, purane vinyl reco', 0, 0)]
+
+======== INSTAGRAM ========
+{'username': 'noorai0704', 'followers_count': 10, 'media_count': 42}
+  2026-12-20T18:04 REELS likes=1 comments=0 | Shaam ki thandi hawa, paharon par utarti neeli dhu
+  2026-12-20T03:26 REELS likes=2 comments=0 | Subah ki dhoop mein lehrate neele aur surkh rang, 
+  2026-12-19T14:18 REELS likes=2 comments=0 | Shaam ki neeli khamoshi, purane sitaron ke naqshe 
+  2026-12-19T03:27 REELS likes=0 comments=0 | Subah ki os mein khile gulab, dhoop ki kirnein aur
+  2026-12-18T14:36 REELS likes=1 comments=0 | Shaam ki neeli roshni, purane vinyl record ki dhee
+  2026-12-18T03:32 REELS likes=5 comments=0 | Subah ki dhund mein jheel par utarte parinde, zait
+  2026-12-17T14:38 REELS likes=8 comments=0 | Shaam ke neem-andhere mein jalte chiraagh, barish 
+  2026-12-17T03:28 REELS likes=3 comments=0 | Subah ke khamosh paani mein aasman ka aks, anaar k
+  2026-12-16T14:39 REELS likes=20 comments=0 | Rangin sheeshon ki shaam, Sheesh Mahal ki shama au
+  2026-12-16T03:29 REELS likes=2 comments=0 | Subah ki thandi samandari hawa, rang-birangi kasht
+  2026-12-15T04:22 REELS likes=3 comments=0 | Subah ki dhoop, Multani neele kaam wale darwaze, r
+  2026-12-14T15:42 REELS likes=4 comments=0 | Purani galiyon ke roshan chiraagh, dheemi qawwali 
+  2026-12-13T14:56 REELS likes=7 comments=0 | Subah ki pehli kiran, Hunza ki khilti khubani ki w
+  2026-12-13T04:37 REELS likes=1 comments=0 | Shaam ki hawa mein motia ki khushboo, khule aasman
+  2026-12-12T14:54 REELS likes=4 comments=0 | Pahadon ki thandi hawa, cheed ke darakht aur behte
+  2026-12-12T04:24 REELS likes=2 comments=0 | Barish ki halki boondein, sheher ka footbridge aur
+  2026-12-11T15:22 REELS likes=3 comments=0 | Subah ki pehli kiran, parindon ki parwaaz aur moti
+  2026-12-11T04:28 REELS likes=3 comments=0 | Purani deewaron, jalte diyon aur chandni raat mein
+  2026-12-10T15:31 REELS likes=1 comments=0 | Nayi subah, khula aasman aur hawa mein udte phoolo
+  2026-12-10T04:34 REELS likes=3 comments=0 | Shaam ke dhalte saaye, pahadon ki khamoshi aur cha
+
+======== OUR POSTING LOG (uploaded/*.json) ========
+  0 records; per day (photos, reels):
+  titles: []
+
+======== PERMISSIONS THE TOKEN HOLDS ========
+   manage_fundraisers, read_insights, publish_video, catalog_management, ads_mcp_management, pages_show_list, ads_management, ads_read, business_management, pages_messaging, instagram_basic, instagram_manage_comments, instagram_manage_insights, instagram_content_publish, leads_retrieval, whatsapp_business_management, instagram_manage_messages, pages_read_engagement, pages_manage_metadata, pages_read_user_content, pages_manage_ads, pages_manage_posts, pages_manage_engagement, whatsapp_business_messaging, instagram_shopping_tag_products, instagram_branded_content_brand, instagram_branded_content_creator, instagram_branded_content_ads_brand, instagram_manage_events, instagram_manage_upcoming_events, instagram_creator_marketplace_discovery, instagram_creator_marketplace_messaging, facebook_creator_marketplace_discovery, instagram_manage_contents, facebook_branded_content_ads_brand, instagram_manage_engagement, public_profile
