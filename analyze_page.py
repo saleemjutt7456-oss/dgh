@@ -122,13 +122,37 @@ print("  best photo/posts:", [(t["when"][:10], t["text"][:40], t["reactions"], t
 section("INSTAGRAM")
 if ig:
     print({k: ig.get(k) for k in ("username", "followers_count", "media_count")})
-    media = get(f"{ig['id']}/media", limit=20, fields="id,timestamp,media_type,media_product_type,like_count,"
+    media = get(f"{ig['id']}/media", limit=25, fields="id,timestamp,media_type,media_product_type,like_count,"
                 "comments_count,permalink,caption")
     if media.get("error"):
         print("  media:", err(media))
+
+    def ig_insights(mid):
+        out = {}
+        r = get(f"{mid}/insights", metric="views,reach,saved,shares,total_interactions")
+        if r.get("error"):          # some metrics are refused for some media types: ask one by one
+            r = {"data": []}
+            for met in ("views", "reach", "saved", "shares"):
+                x = get(f"{mid}/insights", metric=met)
+                if not x.get("error"):
+                    r["data"] += x.get("data", [])
+        for d in r.get("data", []):
+            out[d["name"]] = (d.get("values") or [{}])[0].get("value")
+        return out
+
+    rows = []
     for m in media.get("data", []):
+        ins = ig_insights(m["id"])
+        rows.append((m, ins))
         print(f"  {m['timestamp'][:16]} {m.get('media_product_type')} likes={m.get('like_count')} "
-              f"comments={m.get('comments_count')} | {(m.get('caption') or '')[:50]}")
+              f"comments={m.get('comments_count')} views={ins.get('views')} reach={ins.get('reach')} "
+              f"saved={ins.get('saved')} shares={ins.get('shares')} | {(m.get('caption') or '')[:50]}")
+    vs = [(i.get("views") or 0, m) for m, i in rows]
+    if vs:
+        print(f"  INSTAGRAM SUMMARY (last {len(vs)} posts): total views={sum(v for v, _ in vs)}, "
+              f"average={sum(v for v, _ in vs) // len(vs)}, max={max(v for v, _ in vs)}")
+        for v, m in sorted(vs, key=lambda x: -x[0])[:3]:
+            print(f"    top: {v} views | {m['timestamp'][:10]} | {(m.get('caption') or '')[:50]}")
 else:
     print("  no Instagram account linked to this Page")
 
