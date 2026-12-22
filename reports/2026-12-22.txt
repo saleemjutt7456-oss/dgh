@@ -20,6 +20,8 @@
 ======== RECENT POSTS AND REELS ========
   reel metric post_impressions_unique: not available ((#100) The value must be a valid insights metric)
   reel metric post_video_views: not available (An unknown error has occurred.)
+2026-12-22T20:15 photo/post react=0 com=0 sh=0  | December ki narm dhoop, ganne ke kheton ki dhund aur taaza gur ki meet
+2026-12-22T20:15 reel       react=None com=None sh=None {'blue_reels_play_count': 0, 'post_video_avg_time_watched': 0, 'post_video_view_time': 0, 'post_video_social_actions': 0, 'fb_reels_total_plays': 0, 'fb_reels_replay_count': 0} | December ki narm dhoop, ganne ke kheton ki dhund aur taaza gur ki meet
 2026-12-22T09:41 photo/post react=0 com=0 sh=0  | Saal ki sab se lambi raat, angithi ki narm garmahat aur sitaron se bha
 2026-12-22T09:41 reel       react=None com=None sh=None {'blue_reels_play_count': 0, 'post_video_avg_time_watched': 0, 'post_video_view_time': 0, 'post_video_social_actions': 0, 'fb_reels_total_plays': 0, 'fb_reels_replay_count': 0} | Saal ki sab se lambi raat, angithi ki narm garmahat aur sitaron se bha
 2026-12-21T21:54 photo/post react=0 com=0 sh=0  | Subah ki dhoop mein khile zafran ke banafshi phool, khaddi par bunte n
@@ -48,20 +50,19 @@
 2026-12-16T14:39 reel       react=None com=None sh=None {'blue_reels_play_count': 0, 'post_video_avg_time_watched': 0, 'post_video_view_time': 0, 'post_video_social_actions': 0, 'fb_reels_total_plays': 0, 'fb_reels_replay_count': 0} | Rangin sheeshon ki shaam, Sheesh Mahal ki shama aur taaron ki taraf ut
 2026-12-16T03:29 photo/post react=0 com=0 sh=0  | Subah ki thandi samandari hawa, rang-birangi kashtiyaan aur sahil ki g
 2026-12-16T03:29 reel       react=None com=None sh=None {'blue_reels_play_count': 0, 'post_video_avg_time_watched': 0, 'post_video_view_time': 0, 'post_video_social_actions': 0, 'fb_reels_total_plays': 0, 'fb_reels_replay_count': 0} | Subah ki thandi samandari hawa, rang-birangi kashtiyaan aur sahil ki g
-2026-12-15T15:52 photo/post react=0 com=0 sh=0  | December ki bheegi shaam, rickshaw ki khidki se shahar ki roshniyaan, 
-2026-12-15T15:52 reel       react=None com=None sh=None {'blue_reels_play_count': 1, 'post_video_avg_time_watched': 4493, 'post_video_view_time': 4493, 'post_video_social_actions': 0, 'fb_reels_total_plays': 1, 'fb_reels_replay_count': 0} | December ki bheegi shaam, rickshaw ki khidki se shahar ki roshniyaan, 
 
 ======== WHAT WORKS ========
   photo/post: 40 posts, average engagement score 0.0, best 0
   reels: 25, plays average 0.0, max 1, all zero: False
-  best photo/posts: [('2026-12-22', 'Saal ki sab se lambi raat, angithi ki na', 0, 0), ('2026-12-21', 'Subah ki dhoop mein khile zafran ke bana', 0, 0), ('2026-12-21', 'December ki gehri dhund, streetlamps ki ', 0, 0), ('2026-12-21', 'Subah ki halki dhund, darya par khulte s', 0, 0), ('2026-12-20', 'Shaam ki thandi hawa, paharon par utarti', 0, 0)]
+  best photo/posts: [('2026-12-22', 'December ki narm dhoop, ganne ke kheton ', 0, 0), ('2026-12-22', 'Saal ki sab se lambi raat, angithi ki na', 0, 0), ('2026-12-21', 'Subah ki dhoop mein khile zafran ke bana', 0, 0), ('2026-12-21', 'December ki gehri dhund, streetlamps ki ', 0, 0), ('2026-12-21', 'Subah ki halki dhund, darya par khulte s', 0, 0)]
 
 ======== INSTAGRAM ========
-{'username': 'noorai0704', 'followers_count': 10, 'media_count': 46}
-  2026-12-22T09:41 REELS likes=1 comments=0 views=125 reach=109 saved=0 shares=0 | Saal ki sab se lambi raat, angithi ki narm garmaha
-  2026-12-21T21:54 REELS likes=0 comments=0 views=5 reach=4 saved=0 shares=0 | Subah ki dhoop mein khile zafran ke banafshi phool
-  2026-12-21T16:51 REELS likes=5 comments=0 views=157 reach=139 saved=2 shares=1 | December ki gehri dhund, streetlamps ki sunehri ro
-  2026-12-21T09:54 REELS likes=2 comments=0 views=231 reach=213 saved=1 shares=0 | Subah ki halki dhund, darya par khulte safed baadb
+{'username': 'noorai0704', 'followers_count': 10, 'media_count': 47}
+  2026-12-22T20:16 REELS likes=0 comments=0 views=4 reach=2 saved=0 shares=0 | December ki narm dhoop, ganne ke kheton ki dhund a
+  2026-12-22T09:41 REELS likes=1 comments=0 views=126 reach=110 saved=0 shares=0 | Saal ki sab se lambi raat, angithi ki narm garmaha
+  2026-12-21T21:54 REELS likes=0 comments=0 views=6 reach=5 saved=0 shares=0 | Subah ki dhoop mein khile zafran ke banafshi phool
+  2026-12-21T16:51 REELS likes=6 comments=0 views=158 reach=140 saved=2 shares=1 | December ki gehri dhund, streetlamps ki sunehri ro
+  2026-12-21T09:54 REELS likes=3 comments=0 views=232 reach=214 saved=1 shares=0 | Subah ki halki dhund, darya par khulte safed baadb
   2026-12-20T18:04 REELS likes=1 comments=0 views=145 reach=139 saved=0 shares=0 | Shaam ki thandi hawa, paharon par utarti neeli dhu
   2026-12-20T03:26 REELS likes=2 comments=0 views=119 reach=106 saved=0 shares=0 | Subah ki dhoop mein lehrate neele aur surkh rang, 
   2026-12-19T14:18 REELS likes=2 comments=0 views=133 reach=124 saved=0 shares=0 | Shaam ki neeli khamoshi, purane sitaron ke naqshe 
@@ -82,10 +83,9 @@
   2026-12-11T04:28 REELS likes=3 comments=0 views=128 reach=117 saved=2 shares=0 | Purani deewaron, jalte diyon aur chandni raat mein
   2026-12-10T15:31 REELS likes=1 comments=0 views=134 reach=120 saved=1 shares=0 | Nayi subah, khula aasman aur hawa mein udte phoolo
   2026-12-10T04:34 REELS likes=3 comments=0 views=135 reach=125 saved=0 shares=0 | Shaam ke dhalte saaye, pahadon ki khamoshi aur cha
-  2026-12-09T15:28 REELS likes=2 comments=0 views=84 reach=78 saved=0 shares=0 | Sardiyon ki meethi dhoop, malton ke baagh aur suba
-  INSTAGRAM SUMMARY (last 25 posts): total views=3613, average=144, max=700
+  INSTAGRAM SUMMARY (last 25 posts): total views=3537, average=141, max=700
     top: 700 views | 2026-12-16 | Rangin sheeshon ki shaam, Sheesh Mahal ki shama au
-    top: 231 views | 2026-12-21 | Subah ki halki dhund, darya par khulte safed baadb
+    top: 232 views | 2026-12-21 | Subah ki halki dhund, darya par khulte safed baadb
     top: 177 views | 2026-12-18 | Subah ki dhund mein jheel par utarte parinde, zait
 
 ======== OUR POSTING LOG (uploaded/*.json) ========
