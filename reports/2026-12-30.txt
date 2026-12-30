@@ -1,0 +1,96 @@
+
+======== PAGE ========
+{'name': 'Noor Vibes', 'category': 'Digital creator', 'fan_count': 1, 'followers_count': 1, 'link': 'https://www.facebook.com/1535437852977608', 'verification_status': 'not_verified', 'is_published': True, 'id': '1535437852977608'}
+
+======== PAGE INSIGHTS (last 28 days; metrics Meta still offers) ========
+  page_media_view                        64
+  page_total_media_view_unique           4
+  page_views_total                       0
+  page_post_engagements                  0
+  page_daily_follows_unique              0
+  page_follows                           1
+  page_video_views                       17
+  page_impressions                       - (#100) The value must be a valid insights metric
+  page_impressions_unique                - (#100) The value must be a valid insights metric
+  page_fan_adds                          - (#100) The value must be a valid insights metric
+  page_fan_removes                       - (#100) The value must be a valid insights metric
+  page_actions_post_reactions_total      0
+  page_media_view per day (last 14): [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+======== RECENT POSTS AND REELS ========
+  reel metric post_impressions_unique: not available ((#100) The value must be a valid insights metric)
+  reel metric post_video_views: not available (An unknown error has occurred.)
+2026-12-30T20:30 photo/post react=0 com=0 sh=0  | Barf se dhake paharon mein garm chashme ki bhap, deodar ke barande mei
+2026-12-30T20:30 reel       react=None com=None sh=None {'blue_reels_play_count': 0, 'post_video_avg_time_watched': 0, 'post_video_view_time': 0, 'post_video_social_actions': 0, 'fb_reels_total_plays': 0, 'fb_reels_replay_count': 0} | Barf se dhake paharon mein garm chashme ki bhap, deodar ke barande mei
+2026-12-29T21:00 photo/post react=0 com=0 sh=0  | Neeli shaam mein jheel par tairte chote diye, mombatti ki roshni mein 
+2026-12-29T21:00 reel       react=None com=None sh=None {'blue_reels_play_count': 0, 'post_video_avg_time_watched': 0, 'post_video_view_time': 0, 'post_video_social_actions': 0, 'fb_reels_total_plays': 0, 'fb_reels_replay_count': 0} | Neeli shaam mein jheel par tairte chote diye, mombatti ki roshni mein 
+2026-12-29T10:13 photo/post react=0 com=0 sh=0  | Barf se dhake lakdi ke pul par December ki pehli kiran, pahari shehad 
+2026-12-29T10:13 reel       react=None com=None sh=None {'blue_reels_play_count': 0, 'post_video_avg_time_watched': 0, 'post_video_view_time': 0, 'post_video_social_actions': 0, 'fb_reels_total_plays': 0, 'fb_reels_replay_count': 0} | Barf se dhake lakdi ke pul par December ki pehli kiran, pahari shehad 
+2026-12-26T18:33 photo/post react=0 com=0 sh=0  | December ki halki barish, nehar par bikhri peeli roshni aur purani gha
+2026-12-26T18:33 reel       react=None com=None sh=None {'blue_reels_play_count': 0, 'post_video_avg_time_watched': 0, 'post_video_view_time': 0, 'post_video_social_actions': 0, 'fb_reels_total_plays': 0, 'fb_reels_replay_count': 0} | December ki halki barish, nehar par bikhri peeli roshni aur purani gha
+2026-12-26T09:14 photo/post react=0 com=0 sh=0  | Pahari kheton ke paani mein utarta subah ka sunehra rang, behte chashm
+2026-12-26T09:14 reel       react=None com=None sh=None {'blue_reels_play_count': 0, 'post_video_avg_time_watched': 0, 'post_video_view_time': 0, 'post_video_social_actions': 0, 'fb_reels_total_plays': 0, 'fb_reels_replay_count': 0} | Pahari kheton ke paani mein utarta subah ka sunehra rang, behte chashm
+2026-12-23T19:45 photo/post react=0 com=0 sh=0  | Subah ki os mein bheega amrood ka baagh, neem ke saaye mein purana kua
+2026-12-23T19:44 reel       react=None com=None sh=None {'blue_reels_play_count': 0, 'post_video_avg_time_watched': 0, 'post_video_view_time': 0, 'post_video_social_actions': 0, 'fb_reels_total_plays': 0, 'fb_reels_replay_count': 0} | Subah ki os mein bheega amrood ka baagh, neem ke saaye mein purana kua
+2026-12-23T09:21 photo/post react=0 com=0 sh=0  | Ziarat ke qadeem jangal ki halki dhund, purane gramophone ki dheemi dh
+2026-12-23T09:20 reel       react=None com=None sh=None {'blue_reels_play_count': 0, 'post_video_avg_time_watched': 0, 'post_video_view_time': 0, 'post_video_social_actions': 0, 'fb_reels_total_plays': 0, 'fb_reels_replay_count': 0} | Ziarat ke qadeem jangal ki halki dhund, purane gramophone ki dheemi dh
+2026-12-22T20:15 photo/post react=0 com=0 sh=0  | December ki narm dhoop, ganne ke kheton ki dhund aur taaza gur ki meet
+2026-12-22T20:15 reel       react=None com=None sh=None {'blue_reels_play_count': 0, 'post_video_avg_time_watched': 0, 'post_video_view_time': 0, 'post_video_social_actions': 0, 'fb_reels_total_plays': 0, 'fb_reels_replay_count': 0} | December ki narm dhoop, ganne ke kheton ki dhund aur taaza gur ki meet
+2026-12-22T09:41 photo/post react=0 com=0 sh=0  | Saal ki sab se lambi raat, angithi ki narm garmahat aur sitaron se bha
+2026-12-22T09:41 reel       react=None com=None sh=None {'blue_reels_play_count': 0, 'post_video_avg_time_watched': 0, 'post_video_view_time': 0, 'post_video_social_actions': 0, 'fb_reels_total_plays': 0, 'fb_reels_replay_count': 0} | Saal ki sab se lambi raat, angithi ki narm garmahat aur sitaron se bha
+2026-12-21T21:54 photo/post react=0 com=0 sh=0  | Subah ki dhoop mein khile zafran ke banafshi phool, khaddi par bunte n
+2026-12-21T21:54 reel       react=None com=None sh=None {'blue_reels_play_count': 0, 'post_video_avg_time_watched': 0, 'post_video_view_time': 0, 'post_video_social_actions': 0, 'fb_reels_total_plays': 0, 'fb_reels_replay_count': 0} | Subah ki dhoop mein khile zafran ke banafshi phool, khaddi par bunte n
+2026-12-21T16:51 photo/post react=0 com=0 sh=0  | December ki gehri dhund, streetlamps ki sunehri roshni aur purani shay
+2026-12-21T16:51 reel       react=None com=None sh=None {'blue_reels_play_count': 0, 'post_video_avg_time_watched': 0, 'post_video_view_time': 0, 'post_video_social_actions': 0, 'fb_reels_total_plays': 0, 'fb_reels_replay_count': 0} | December ki gehri dhund, streetlamps ki sunehri roshni aur purani shay
+2026-12-21T09:54 photo/post react=0 com=0 sh=0  | Subah ki halki dhund, darya par khulte safed baadbaan aur khule aasmaa
+2026-12-21T09:53 reel       react=None com=None sh=None {'blue_reels_play_count': 0, 'post_video_avg_time_watched': 0, 'post_video_view_time': 0, 'post_video_social_actions': 0, 'fb_reels_total_plays': 0, 'fb_reels_replay_count': 0} | Subah ki halki dhund, darya par khulte safed baadbaan aur khule aasmaa
+2026-12-20T18:04 photo/post react=0 com=0 sh=0  | Shaam ki thandi hawa, paharon par utarti neeli dhund aur chaandni mein
+2026-12-20T18:04 reel       react=None com=None sh=None {'blue_reels_play_count': 0, 'post_video_avg_time_watched': 0, 'post_video_view_time': 0, 'post_video_social_actions': 0, 'fb_reels_total_plays': 0, 'fb_reels_replay_count': 0} | Shaam ki thandi hawa, paharon par utarti neeli dhund aur chaandni mein
+2026-12-20T03:26 photo/post react=0 com=0 sh=0  | Subah ki dhoop mein lehrate neele aur surkh rang, lakri ke naqsh aur c
+2026-12-20T03:25 reel       react=None com=None sh=None {'blue_reels_play_count': 0, 'post_video_avg_time_watched': 0, 'post_video_view_time': 0, 'post_video_social_actions': 0, 'fb_reels_total_plays': 0, 'fb_reels_replay_count': 0} | Subah ki dhoop mein lehrate neele aur surkh rang, lakri ke naqsh aur c
+2026-12-19T14:18 photo/post react=0 com=0 sh=0  | Shaam ki neeli khamoshi, purane sitaron ke naqshe aur tootte sitaron k
+2026-12-19T14:17 reel       react=None com=None sh=None {'blue_reels_play_count': 0, 'post_video_avg_time_watched': 0, 'post_video_view_time': 0, 'post_video_social_actions': 0, 'fb_reels_total_plays': 0, 'fb_reels_replay_count': 0} | Shaam ki neeli khamoshi, purane sitaron ke naqshe aur tootte sitaron k
+
+======== WHAT WORKS ========
+  photo/post: 40 posts, average engagement score 0.0, best 0
+  reels: 25, plays average 0.0, max 1, all zero: False
+  best photo/posts: [('2026-12-30', 'Barf se dhake paharon mein garm chashme ', 0, 0), ('2026-12-29', 'Neeli shaam mein jheel par tairte chote ', 0, 0), ('2026-12-29', 'Barf se dhake lakdi ke pul par December ', 0, 0), ('2026-12-26', 'December ki halki barish, nehar par bikh', 0, 0), ('2026-12-26', 'Pahari kheton ke paani mein utarta subah', 0, 0)]
+
+======== INSTAGRAM ========
+{'username': 'noorai0704', 'followers_count': 8, 'media_count': 54}
+  2026-12-30T20:30 REELS likes=0 comments=0 views=3 reach=3 saved=0 shares=0 | Barf se dhake paharon mein garm chashme ki bhap, d
+  2026-12-29T21:00 REELS likes=1 comments=0 views=103 reach=98 saved=0 shares=0 | Neeli shaam mein jheel par tairte chote diye, momb
+  2026-12-29T10:13 REELS likes=0 comments=0 views=1 reach=1 saved=0 shares=0 | Barf se dhake lakdi ke pul par December ki pehli k
+  2026-12-26T18:34 REELS likes=4 comments=0 views=111 reach=105 saved=0 shares=0 | December ki halki barish, nehar par bikhri peeli r
+  2026-12-26T09:14 REELS likes=3 comments=0 views=78 reach=69 saved=0 shares=0 | Pahari kheton ke paani mein utarta subah ka sunehr
+  2026-12-23T19:45 REELS likes=0 comments=0 views=38 reach=38 saved=0 shares=0 | Subah ki os mein bheega amrood ka baagh, neem ke s
+  2026-12-23T09:21 REELS likes=1 comments=0 views=6 reach=6 saved=0 shares=0 | Ziarat ke qadeem jangal ki halki dhund, purane gra
+  2026-12-22T20:16 REELS likes=3 comments=0 views=81 reach=78 saved=0 shares=0 | December ki narm dhoop, ganne ke kheton ki dhund a
+  2026-12-22T09:41 REELS likes=1 comments=0 views=127 reach=111 saved=0 shares=0 | Saal ki sab se lambi raat, angithi ki narm garmaha
+  2026-12-21T21:54 REELS likes=0 comments=0 views=7 reach=6 saved=0 shares=0 | Subah ki dhoop mein khile zafran ke banafshi phool
+  2026-12-21T16:51 REELS likes=6 comments=0 views=161 reach=142 saved=2 shares=1 | December ki gehri dhund, streetlamps ki sunehri ro
+  2026-12-21T09:54 REELS likes=3 comments=0 views=234 reach=216 saved=1 shares=0 | Subah ki halki dhund, darya par khulte safed baadb
+  2026-12-20T18:04 REELS likes=1 comments=0 views=145 reach=139 saved=0 shares=0 | Shaam ki thandi hawa, paharon par utarti neeli dhu
+  2026-12-20T03:26 REELS likes=2 comments=0 views=119 reach=106 saved=0 shares=0 | Subah ki dhoop mein lehrate neele aur surkh rang, 
+  2026-12-19T14:18 REELS likes=2 comments=0 views=133 reach=124 saved=0 shares=0 | Shaam ki neeli khamoshi, purane sitaron ke naqshe 
+  2026-12-19T03:27 REELS likes=0 comments=0 views=30 reach=30 saved=0 shares=0 | Subah ki os mein khile gulab, dhoop ki kirnein aur
+  2026-12-18T14:36 REELS likes=1 comments=0 views=92 reach=86 saved=0 shares=0 | Shaam ki neeli roshni, purane vinyl record ki dhee
+  2026-12-18T03:32 REELS likes=5 comments=0 views=177 reach=160 saved=0 shares=0 | Subah ki dhund mein jheel par utarte parinde, zait
+  2026-12-17T14:38 REELS likes=8 comments=0 views=147 reach=130 saved=0 shares=0 | Shaam ke neem-andhere mein jalte chiraagh, barish 
+  2026-12-17T03:28 REELS likes=3 comments=0 views=113 reach=100 saved=0 shares=0 | Subah ke khamosh paani mein aasman ka aks, anaar k
+  2026-12-16T14:39 REELS likes=20 comments=0 views=700 reach=597 saved=3 shares=4 | Rangin sheeshon ki shaam, Sheesh Mahal ki shama au
+  2026-12-16T03:29 REELS likes=2 comments=0 views=105 reach=91 saved=1 shares=0 | Subah ki thandi samandari hawa, rang-birangi kasht
+  2026-12-15T04:22 REELS likes=3 comments=0 views=122 reach=110 saved=0 shares=0 | Subah ki dhoop, Multani neele kaam wale darwaze, r
+  2026-12-14T15:42 REELS likes=4 comments=0 views=119 reach=108 saved=0 shares=0 | Purani galiyon ke roshan chiraagh, dheemi qawwali 
+  2026-12-13T14:56 REELS likes=7 comments=0 views=125 reach=112 saved=0 shares=0 | Subah ki pehli kiran, Hunza ki khilti khubani ki w
+  INSTAGRAM SUMMARY (last 25 posts): total views=3077, average=123, max=700
+    top: 700 views | 2026-12-16 | Rangin sheeshon ki shaam, Sheesh Mahal ki shama au
+    top: 234 views | 2026-12-21 | Subah ki halki dhund, darya par khulte safed baadb
+    top: 177 views | 2026-12-18 | Subah ki dhund mein jheel par utarte parinde, zait
+
+======== OUR POSTING LOG (uploaded/*.json) ========
+  0 records; per day (photos, reels):
+  titles: []
+
+======== PERMISSIONS THE TOKEN HOLDS ========
+   manage_fundraisers, read_insights, publish_video, catalog_management, ads_mcp_management, pages_show_list, ads_management, ads_read, business_management, pages_messaging, instagram_basic, instagram_manage_comments, instagram_manage_insights, instagram_content_publish, leads_retrieval, whatsapp_business_management, instagram_manage_messages, pages_read_engagement, pages_manage_metadata, pages_read_user_content, pages_manage_ads, pages_manage_posts, pages_manage_engagement, whatsapp_business_messaging, instagram_shopping_tag_products, instagram_branded_content_brand, instagram_branded_content_creator, instagram_branded_content_ads_brand, instagram_manage_events, instagram_manage_upcoming_events, instagram_creator_marketplace_discovery, instagram_creator_marketplace_messaging, facebook_creator_marketplace_discovery, instagram_manage_contents, facebook_branded_content_ads_brand, instagram_manage_engagement, public_profile
